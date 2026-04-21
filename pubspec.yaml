@@ -42,6 +42,7 @@ dependencies:
   intl: ^0.19.0
   flip_panel_plus: ^1.0.0+3
   animated_digital_clock: ^1.1.0
+  auto_size_text: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -69,7 +70,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/fonts/
-  #   - images/a_dot_ham.jpeg
+    - assets/images/
 
   # example:
   fonts:
@@ -77,5 +78,11 @@ flutter:
       fonts:
         - asset: assets/fonts/Sniglet-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Sniglet-ExtraBold.ttf
-          weight: 800
+    - family: Snoopy
+      fonts:
+        - asset: assets/fonts/snoopy_reg-webfont.ttf
+          weight: 400
+    - family: Pocket
+      fonts:
+        - asset: assets/fonts/pocket_calcuatlor_tt.ttf
+          weight: 400
