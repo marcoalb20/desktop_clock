@@ -43,29 +43,43 @@ class MenuTemas extends StatelessWidget {
               _temaItem(
                 "Claro",
                 Colors.white,
-                'assets/images/icon-light.png',
+                'assets/images/icon/icon-light.png',
                 AppTheme.light,
                 context,
               ),
               _temaItem(
                 "Oscuro",
                 Colors.black,
-                'assets/images/icon-dark.png',
+                'assets/images/icon/icon-dark.png',
                 AppTheme.dark,
                 context,
               ),
               _temaItem(
                 "Retro",
                 Colors.lightGreen,
-                'assets/images/icon-retro.png',
+                'assets/images/icon/icon-retro.png',
                 AppTheme.retro,
                 context,
               ),
               _temaItem(
                 "Snoopy",
                 Color.fromRGBO(146, 189, 194, 1),
-                'assets/images/icon-snoopy.png',
+                'assets/images/icon/icon-snoopy.png',
                 AppTheme.snoopy,
+                context,
+              ),
+              _temaItem(
+                "Kirby",
+                Color.fromRGBO(254, 210, 223, 1),
+                'assets/images/icon/icon-kirby.png',
+                AppTheme.kirby,
+                context,
+              ),
+              _temaItem(
+                "Cat",
+                Color.fromRGBO(255, 225, 120, 1),
+                'assets/images/icon/icon-cat.png',
+                AppTheme.cat,
                 context,
               ),
             ],
@@ -84,28 +98,30 @@ class MenuTemas extends StatelessWidget {
   ) {
     return GestureDetector(
       onTap: () {
-        print(nombre);
         Provider.of<ThemeProvider>(context, listen: false).setTheme(theme);
-        Navigator.pop(context); // cerrar el menú
+        Navigator.pop(context);
       },
-      child: Column(
-        children: [
-          Container(
-            width: 50,
-            height: 50,
-            padding: EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(12),
+      child: Container(
+        margin: EdgeInsets.all(5),
+        child: Column(
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              padding: EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Image.asset(image),
             ),
-            child: Image.asset(image),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            nombre,
-            style: const TextStyle(color: Colors.white70, fontSize: 12),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Text(
+              nombre,
+              style: const TextStyle(color: Colors.white70, fontSize: 12),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -9,9 +9,7 @@ class BoxContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // double viewH = MediaQuery.of(context).size.height;
     double viewW = MediaQuery.of(context).size.width;
-
     double boxSize = viewW * 0.7;
 
     final reloj = context.watch<TimerProvider>();
@@ -31,9 +29,7 @@ class BoxContainer extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
-            // mainAxisSize: MainAxisSize.min,
             children: [
-              // TEXTO DE FECHA COMPLETA
               SizedBox(
                 width: double.infinity,
                 child: AnimatedSwitcher(
@@ -68,7 +64,6 @@ class BoxContainer extends StatelessWidget {
                 ),
               ),
 
-              // TEXTO DE HORAS
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(10),

@@ -9,13 +9,10 @@ class BoxContainerAdd extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // double viewH = MediaQuery.of(context).size.height;
     double viewW = MediaQuery.of(context).size.width;
-
     double boxSize = viewW * 0.7;
 
     final reloj = context.watch<TimerProvider>();
-
     final theme = Provider.of<ThemeProvider>(context);
 
     return Stack(
@@ -36,7 +33,6 @@ class BoxContainerAdd extends StatelessWidget {
                 width: double.infinity,
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 400),
-
                   transitionBuilder: (child, animation) {
                     return AnimatedBuilder(
                       animation: animation,
@@ -110,11 +106,9 @@ class BoxContainerAdd extends StatelessWidget {
           bottom: 15,
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),
-
             transitionBuilder: (child, animation) {
               return FadeTransition(opacity: animation, child: child);
             },
-
             child: Text(
               reloj.segundo,
               key: ValueKey(reloj.segundo),

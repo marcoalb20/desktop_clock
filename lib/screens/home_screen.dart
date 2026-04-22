@@ -16,7 +16,11 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final theme = Provider.of<ThemeProvider>(context);
 
-    void _abrirMenu(BuildContext context) {
+    double viewW = MediaQuery.of(context).size.width;
+
+    double imgSize = viewW * 0.45;
+
+    void abrirMenu(BuildContext context) {
       showModalBottomSheet(
         context: context,
         backgroundColor: Colors.transparent,
@@ -28,8 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return GestureDetector(
       onTap: () {
-        print('Tocando pantalla');
-        _abrirMenu(context);
+        abrirMenu(context);
       },
       child: Scaffold(
         backgroundColor: theme.bgColor,
@@ -42,8 +45,6 @@ class _HomeScreenState extends State<HomeScreen> {
             SizedBox(
               height: double.infinity,
               width: double.infinity,
-
-              // color: Colors.red,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -55,6 +56,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
+
+            if (theme.showExtra)
+              Positioned(
+                left: 50,
+                bottom: 0,
+                child: SizedBox(
+                  height: imgSize,
+                  width: imgSize,
+                  child: Image.asset(theme.boxImg, fit: BoxFit.cover),
+                ),
+              ),
           ],
         ),
       ),

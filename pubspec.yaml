@@ -33,14 +33,9 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
   clock: ^1.1.2
-  flip_board: ^1.0.0
   provider: ^6.1.5
-  auto_animated: ^3.2.0
-  font_awesome_flutter: ^11.0.0
   intl: ^0.19.0
-  flip_panel_plus: ^1.0.0+3
   animated_digital_clock: ^1.1.0
   auto_size_text: ^3.0.0
 
@@ -71,6 +66,9 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/images/wall/
+    - assets/images/icon/
+    - assets/images/extra/
 
   # example:
   fonts:

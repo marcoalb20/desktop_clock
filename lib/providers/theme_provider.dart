@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-enum AppTheme { dark, light, retro, snoopy }
+enum AppTheme { dark, light, retro, snoopy, kirby, cat }
 
 class ThemeProvider with ChangeNotifier {
   AppTheme _currentTheme = AppTheme.dark;
 
   double txtHourMinuteSize = 5000;
   double txtSecondSize = 20;
+  bool showExtra = false;
 
   AppTheme get currentTheme => _currentTheme;
 
@@ -21,16 +22,45 @@ class ThemeProvider with ChangeNotifier {
     }
   }
 
+  String get boxImg {
+    switch (_currentTheme) {
+      case AppTheme.kirby:
+        return 'assets/images/extra/extra-kirby.png';
+      case AppTheme.cat:
+        return 'assets/images/extra/extra-cat.png';
+      case AppTheme.snoopy:
+        return 'assets/images/extra/extra-snoopy.png';
+      default:
+        return '';
+    }
+  }
+
   String get bgImage {
     switch (_currentTheme) {
       case AppTheme.dark:
-        return 'assets/images/wall-b.png';
+        showExtra = false;
+        notifyListeners();
+        return 'assets/images/wall/wall-b.png';
       case AppTheme.light:
-        return 'assets/images/wall-w.png';
+        showExtra = false;
+        notifyListeners();
+        return 'assets/images/wall/wall-w.png';
       case AppTheme.retro:
-        return 'assets/images/wall-retro.png';
+        showExtra = false;
+        notifyListeners();
+        return 'assets/images/wall/wall-retro.png';
       case AppTheme.snoopy:
-        return 'assets/images/wall-snoopy.png';
+        showExtra = true;
+        notifyListeners();
+        return 'assets/images/wall/wall-snoopy.png';
+      case AppTheme.kirby:
+        showExtra = true;
+        notifyListeners();
+        return 'assets/images/wall/wall-kirby.png';
+      case AppTheme.cat:
+        showExtra = true;
+        notifyListeners();
+        return 'assets/images/wall/wall-cat.png';
     }
   }
 
@@ -44,6 +74,10 @@ class ThemeProvider with ChangeNotifier {
         return const Color(0xFFB5C6A6);
       case AppTheme.snoopy:
         return Color.fromRGBO(146, 189, 194, 1);
+      case AppTheme.kirby:
+        return Color.fromRGBO(254, 210, 223, 1);
+      case AppTheme.cat:
+        return Color.fromRGBO(255, 225, 120, 1);
     }
   }
 
@@ -57,6 +91,10 @@ class ThemeProvider with ChangeNotifier {
         return const Color(0xFF9CAB8F);
       case AppTheme.snoopy:
         return const Color(0xFFE53935);
+      case AppTheme.kirby:
+        return const Color.fromRGBO(190, 31, 115, 1);
+      case AppTheme.cat:
+        return const Color.fromARGB(255, 235, 179, 95);
     }
   }
 
@@ -81,11 +119,20 @@ class ThemeProvider with ChangeNotifier {
         return const Color(0xFF2E3A2F);
       case AppTheme.snoopy:
         return Colors.white;
+      case AppTheme.kirby:
+        return Colors.white;
+      case AppTheme.cat:
+        return Colors.white;
     }
   }
 
   void setTheme(AppTheme theme) {
     _currentTheme = theme;
+    notifyListeners();
+  }
+
+  set setExtra(bool activated) {
+    showExtra = activated;
     notifyListeners();
   }
 }
