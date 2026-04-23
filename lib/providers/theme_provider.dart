@@ -39,29 +39,24 @@ class ThemeProvider with ChangeNotifier {
     switch (_currentTheme) {
       case AppTheme.dark:
         showExtra = false;
-        notifyListeners();
         return 'assets/images/wall/wall-b.png';
       case AppTheme.light:
         showExtra = false;
-        notifyListeners();
         return 'assets/images/wall/wall-w.png';
       case AppTheme.retro:
         showExtra = false;
-        notifyListeners();
         return 'assets/images/wall/wall-retro.png';
       case AppTheme.snoopy:
         showExtra = true;
-        notifyListeners();
         return 'assets/images/wall/wall-snoopy.png';
       case AppTheme.kirby:
         showExtra = true;
-        notifyListeners();
         return 'assets/images/wall/wall-kirby.png';
       case AppTheme.cat:
         showExtra = true;
-        notifyListeners();
         return 'assets/images/wall/wall-cat.png';
     }
+    notifyListeners();
   }
 
   Color get bgColor {

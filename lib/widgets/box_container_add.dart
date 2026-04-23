@@ -17,7 +17,8 @@ class BoxContainerAdd extends StatelessWidget {
 
     return Stack(
       children: [
-        Container(
+        AnimatedContainer(
+          duration: Duration(milliseconds: 400),
           height: boxSize,
           width: boxSize,
           padding: EdgeInsets.all(10),
@@ -49,14 +50,17 @@ class BoxContainerAdd extends StatelessWidget {
                     );
                   },
 
-                  child: Text(
-                    reloj.nombreDia,
-                    key: ValueKey(reloj.nombreDia),
+                  child: AnimatedDefaultTextStyle(
+                    duration: Duration(milliseconds: 200),
                     style: TextStyle(
                       color: theme.txtColor,
                       fontSize: theme.txtDateSize,
                       height: 1.0,
                       fontFamily: theme.boxFont,
+                    ),
+                    child: Text(
+                      reloj.nombreDia,
+                      key: ValueKey(reloj.nombreDia),
                     ),
                   ),
                 ),
@@ -128,7 +132,12 @@ class BoxContainerAdd extends StatelessWidget {
           right: 0,
           bottom: 0,
           child: Center(
-            child: Container(width: boxSize, height: 5, color: theme.bgColor),
+            child: AnimatedContainer(
+              duration: Duration(milliseconds: 400),
+              width: boxSize,
+              height: 5,
+              color: theme.bgColor,
+            ),
           ),
         ),
       ],
